@@ -17,6 +17,10 @@ override_dh_auto_install:
 	echo "Description=PipeWire REST API Server" >> $(CURDIR)/debian/pipewire-api/usr/lib/systemd/user/pipewire-api.service
 	echo "After=pipewire.service" >> $(CURDIR)/debian/pipewire-api/usr/lib/systemd/user/pipewire-api.service
 	echo "Requires=pipewire.service" >> $(CURDIR)/debian/pipewire-api/usr/lib/systemd/user/pipewire-api.service
+	# The package enables this unit for every user, also for root.
+	# pipewire.service has the same condition, but a unit that is skipped by
+	# its condition still satisfies Requires=, so it has to be repeated here.
+	echo "ConditionUser=!root" >> $(CURDIR)/debian/pipewire-api/usr/lib/systemd/user/pipewire-api.service
 	echo "" >> $(CURDIR)/debian/pipewire-api/usr/lib/systemd/user/pipewire-api.service
 	echo "[Service]" >> $(CURDIR)/debian/pipewire-api/usr/lib/systemd/user/pipewire-api.service
 	echo "Type=simple" >> $(CURDIR)/debian/pipewire-api/usr/lib/systemd/user/pipewire-api.service
