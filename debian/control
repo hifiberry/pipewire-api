@@ -7,6 +7,7 @@ Build-Depends: debhelper-compat (= 13),
                cargo,
                rustc,
                pkg-config,
+               lld [arm64],
                ca-certificates,
                libpipewire-0.3-dev
 Standards-Version: 4.6.0

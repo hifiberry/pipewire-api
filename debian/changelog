@@ -6,7 +6,8 @@ pipewire-api (2.2.1-1) stable; urgency=medium
     has an IPv6 address but no IPv4 address yet: nginx could not look up
     "localhost" then.
   * Fix possible crashes on a Raspberry Pi 3 and Zero 2 W. The linker left
-    out a fix for their processor (Cortex-A53 erratum 843419).
+    out parts of a fix for their processor (Cortex-A53 erratum 843419). Link
+    with lld, which does not, and check the program during the build.
 
  -- HiFiBerry <support@hifiberry.com>  Fri, 01 Jan 2027 11:51:24 +0100
 

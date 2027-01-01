@@ -2,11 +2,24 @@
 
 export DH_VERBOSE = 1
 
+include /usr/share/dpkg/architecture.mk
+
+# The processor of the Raspberry Pi 3 and Zero 2 W needs a fix by the linker,
+# and GNU ld misses some of the places, see packaging/check-a53.
+ifeq ($(DEB_HOST_ARCH),arm64)
+export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS = -C link-arg=-fuse-ld=lld -C link-arg=-Wl,--fix-cortex-a53-843419
+endif
+
 %:
 	dh $@
 
 override_dh_auto_build:
 	$(MAKE) all
+ifeq ($(DEB_HOST_ARCH),arm64)
+	$(DEB_HOST_GNU_TYPE)-objdump -d target/release/pipewire-api > target/pipewire-api.dis
+	packaging/check-a53 < target/pipewire-api.dis
+	rm target/pipewire-api.dis
+endif
 
 override_dh_auto_install:
 	$(MAKE) DESTDIR=$(CURDIR)/debian/pipewire-api PREFIX=/usr install-all
