@@ -1,3 +1,13 @@
+pipewire-api (2.2.1-1) stable; urgency=medium
+
+  * pipewire-api no longer starts for root. It is enabled for every user, so with a
+    user session or lingering for root a second copy ran (#3).
+  * The web interface no longer stays down when it starts while the network
+    has an IPv6 address but no IPv4 address yet: nginx could not look up
+    "localhost" then.
+
+ -- HiFiBerry <support@hifiberry.com>  Fri, 01 Jan 2027 11:51:24 +0100
+
 pipewire-api (2.2.0-1) stable; urgency=medium
 
   * Apply the saved module settings when the service starts. Settings were
