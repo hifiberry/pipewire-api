@@ -5,6 +5,8 @@ pipewire-api (2.2.1-1) stable; urgency=medium
   * The web interface no longer stays down when it starts while the network
     has an IPv6 address but no IPv4 address yet: nginx could not look up
     "localhost" then.
+  * Fix possible crashes on a Raspberry Pi 3 and Zero 2 W. The linker left
+    out a fix for their processor (Cortex-A53 erratum 843419).
 
  -- HiFiBerry <support@hifiberry.com>  Fri, 01 Jan 2027 11:51:24 +0100
 
